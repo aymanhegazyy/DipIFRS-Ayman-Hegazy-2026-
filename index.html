@@ -2031,7 +2031,7 @@ body.dark-mode .rc3-tool-hint{color:var(--ink-soft);}
 .rc3-footer-actions .reset-progress-link{font-size:9px;color:var(--ink-soft)!important;cursor:pointer;}
 @media(max-width:620px){
   .rc3-review-center>.tool-group-label{padding:12px 13px!important;}
-  .rc3-label-sub{display:none;}
+  .rc3-label-sub:not(.rc3-battle-divider .rc3-label-sub){display:none;}
   .rc3-inner{padding:12px 12px 10px;}
   .rc3-progress{grid-template-columns:94px 1fr;gap:12px;padding-bottom:11px;}
   .rc3-ring-wrap,.rc3-ring{width:78px;height:78px;}
@@ -2863,7 +2863,10 @@ body[data-theme="dark"] .er-paper,@media(prefers-color-scheme:dark){.er-paper{ba
 .cr-stepper-line{flex:1;height:3px;background:var(--border);margin:0 3px;border-radius:2px;}
 .cr-stepper-line.cr-line-done{background:#059669;}
 
-.ba-reset-master{padding:3px 10px;border-radius:6px;border:1.5px solid rgba(234,88,12,.4);background:transparent;color:#ea580c;cursor:pointer;font-size:.82em;font-weight:600;transition:all .2s;}.ba-reset-master:hover{background:rgba(234,88,12,.1);}
+.ba-reset-master{padding:8px 16px;border-radius:8px;border:2px solid rgba(234,88,12,.5);background:rgba(234,88,12,.06);color:#ea580c;cursor:pointer;font-size:.88em;font-weight:700;transition:all .2s;min-height:36px;}
+.ba-reset-master:hover{background:rgba(234,88,12,.15);}
+@media(max-width:620px){.ba-reset-master{padding:10px 18px;font-size:.92em;min-height:40px;display:block;margin-top:6px;}
+.rc3-battle-divider{flex-wrap:wrap;}.rc3-battle-divider .rc3-label-sub{width:100%;text-align:center;margin-left:0;}}
 
 /* ===== Standard Spotter ===== */
 .ss-wrap{max-width:720px;margin:0 auto;padding:12px;}
@@ -7781,30 +7784,30 @@ function buildReviewCenterHomeHtml(){
 
   const toolkitItems=[
     {icon:'&#128161;',title:'Exam Technique',hint:'تقنية الامتحان',fn:'renderGuide',clr:'tk-blue'},
-    {icon:'&#128260;',title:'Standards Compared',hint:'مقارنة المعايير',fn:'renderConfusedPairs',clr:'tk-purple'},
-    {icon:'&#128214;',title:'My Mistakes',hint:'دفتر أخطائي',fn:'renderMistakesNotebook',clr:'tk-red'},
+    {icon:'&#128260;',title:'Standards Compared',hint:'مقارنة المعايير',fn:'renderConfusedPairs',clr:'tk-blue'},
+    {icon:'&#128214;',title:'My Mistakes',hint:'دفتر أخطائي',fn:'renderMistakesNotebook',clr:'tk-blue'},
     {icon:'__SEP__',title:'Battle Arena'},
     {icon:'__SUBSEP__',title:'📚 Knowledge & Reference'},
-    {icon:'\uD83E\uDDEE',title:'Formula Hub',hint:'صيغ + اختبار سريع',fn:'renderFormulaHub',clr:'tk-red',badge:'\u2728 New',sub:fqtStatusLine()},
+    {icon:'\uD83E\uDDEE',title:'Formula Hub',hint:'صيغ + اختبار سريع',fn:'renderFormulaHub',clr:'tk-blue',badge:'\u2728 New',sub:fqtStatusLine()},
     {icon:'⚔️',title:'Word Arsenal',hint:'قاموس + بطاقات + اختبار + buzzwords',fn:'renderGlossaryHub',clr:'tk-blue',badge:'\u2728 New'},
-    {icon:'\uD83D\uDC8A',title:'IFRS Pharmacy',hint:'وصفة سريعة',fn:'renderPharmacy',clr:'tk-green',badge:'\u2728 New'},
-    {icon:'\uD83C\uDFD7\uFE0F',title:'Build Standard',hint:'ابني المعيار',fn:'renderBuildStandard',clr:'tk-purple',badge:'\u2728 New'},
+    {icon:'\uD83D\uDC8A',title:'IFRS Pharmacy',hint:'وصفة سريعة',fn:'renderPharmacy',clr:'tk-blue',badge:'\u2728 New'},
+    {icon:'\uD83C\uDFD7\uFE0F',title:'Build Standard',hint:'ابني المعيار',fn:'renderBuildStandard',clr:'tk-blue',badge:'\u2728 New'},
     {icon:'__SUBSEP__',title:'✍️ Practice & Application'},
-    {icon:'\uD83D\uDCDD',title:'Journal Entry Gym',hint:'اكتب القيود',fn:'renderJournalEntryGym',clr:'tk-blue',badge:'\u2728 New',sub:jegStatusLine()},
-    {icon:'\uD83C\uDFD7\uFE0F',title:'W1\u2013W5 Builder',hint:'ابني التجميع',fn:'renderW15Builder',clr:'tk-red',badge:'\u2728 New',sub:w15StatusLine()},
+    {icon:'\uD83D\uDCDD',title:'Journal Entry Gym',hint:'اكتب القيود',fn:'renderJournalEntryGym',clr:'tk-green',badge:'\u2728 New',sub:jegStatusLine()},
+    {icon:'\uD83C\uDFD7\uFE0F',title:'W1\u2013W5 Builder',hint:'ابني التجميع',fn:'renderW15Builder',clr:'tk-green',badge:'\u2728 New',sub:w15StatusLine()},
     {icon:'&#127970;',title:'My Company',hint:'شركتي',fn:'renderMyCompany',clr:'tk-green',badge:'&#10024; Magical',sub:mcoStatusLine()},
-    {icon:'\uD83D\uDD0D',title:'Standard Spotter',hint:'اكتشف المعايير',fn:'renderStandardSpotter',clr:'tk-blue',badge:'\u2728 New',sub:ssStatusLine()},
-    {icon:'\u2694\uFE0F',title:'Clash Arena',hint:'أنهي معيار ينطبق؟',fn:'renderClashArena',clr:'tk-purple',badge:'\u2728 New',sub:scaStatusLine()},
+    {icon:'\uD83D\uDD0D',title:'Standard Spotter',hint:'اكتشف المعايير',fn:'renderStandardSpotter',clr:'tk-green',badge:'\u2728 New',sub:ssStatusLine()},
+    {icon:'\u2694\uFE0F',title:'Clash Arena',hint:'أنهي معيار ينطبق؟',fn:'renderClashArena',clr:'tk-green',badge:'\u2728 New',sub:scaStatusLine()},
     {icon:'__SUBSEP__',title:'⚡ Speed & Challenge'},
     {icon:'\u23F0',title:'1.95 Challenge',hint:'تحدي السرعة',fn:'render195Challenge',clr:'tk-red',badge:'\uD83D\uDD25 Hot',sub:mcStatusLine()},
     {icon:'\uD83D\uDD17',title:'Chain Reaction',hint:'5 معايير متسلسلة',fn:'renderChainReaction',clr:'tk-red',badge:'\uD83D\uDD25 Hot',sub:crStatusLine()},
-    {icon:'\uD83D\uDCF0',title:'Breaking News',hint:'حلّل الخبر',fn:'renderBreakingNews',clr:'tk-blue',sub:bnStatusLine()},
-    {icon:'\uD83D\uDD04',title:'Transformer',hint:'غيّر حقيقة واحدة',fn:'renderTransformer',clr:'tk-blue',sub:stStatusLine()},
-    {icon:'\uD83C\uDFAD',title:'Trap Room',hint:'غرفة الفخاخ',fn:'renderTrapRoom',clr:'tk-purple',badge:'\uD83D\uDD25 Hot',sub:trStatusLine()},
+    {icon:'\uD83D\uDCF0',title:'Breaking News',hint:'حلّل الخبر',fn:'renderBreakingNews',clr:'tk-red',sub:bnStatusLine()},
+    {icon:'\uD83D\uDD04',title:'Transformer',hint:'غيّر حقيقة واحدة',fn:'renderTransformer',clr:'tk-red',sub:stStatusLine()},
+    {icon:'\uD83C\uDFAD',title:'Trap Room',hint:'غرفة الفخاخ',fn:'renderTrapRoom',clr:'tk-red',badge:'\uD83D\uDD25 Hot',sub:trStatusLine()},
     {icon:'__SUBSEP__',title:'🎓 Exam Simulation'},
     {icon:'\uD83E\uDDE0',title:'Memory Palace',hint:'قصر الذاكرة',fn:'renderMemoryPalace',clr:'tk-purple',badge:'\u2728 New',sub:mpStatusLine()},
     {icon:'\uD83C\uDFAC',title:'Examiner Replay',hint:'شاهد التصحيح',fn:'renderExaminerReplay',clr:'tk-purple',badge:'\u2728 New',sub:erStatusLine()},
-    {icon:'🎓',title:'Examiner\'s Chair',hint:'كرسي الممتحن',fn:'renderExaminersChair',clr:'tk-red',badge:'\u2728 New',sub:ecStatusLine()},
+    {icon:'🎓',title:'Examiner\'s Chair',hint:'كرسي الممتحن',fn:'renderExaminersChair',clr:'tk-purple',badge:'\u2728 New',sub:ecStatusLine()},
   ];
   const toolkitHtml=toolkitItems.map(function(it){
     if(it.icon==='__SEP__')return'<div class="rc3-battle-divider"><span>\u26A1</span> <b>'+it.title+'</b><span class="rc3-label-sub"><button class="ba-reset-master" id="baResetMaster">\uD83D\uDD04 Reset All</button></span></div>';
