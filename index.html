@@ -3383,9 +3383,61 @@ body[data-lang="ar"] #contentWrap ul,body[data-lang="ar"] #contentWrap ol{paddin
   .bottom-nav{display:block;}
   body{padding-bottom:64px;}
 }
+
+/* ===== Desktop Landing ===== */
+.desktop-landing{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0a1526 0%,#1e3a5f 55%,#2d5a8f 100%);display:flex;flex-direction:column;overflow:hidden;transition:opacity .4s ease;}
+.desktop-landing.desktop-hidden{opacity:0;pointer-events:none;}
+.desktop-landing::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(251,146,60,.25),transparent 70%);pointer-events:none;}
+.desktop-landing::before{content:'';position:absolute;left:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.2),transparent 70%);pointer-events:none;}
+.desktop-top{padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start;}
+.desktop-greeting{color:#fff;}
+.desktop-greeting-name{font-size:1.3em;font-weight:800;margin-bottom:2px;font-family:var(--font-display,inherit);}
+.desktop-greeting-msg{font-size:.85em;color:rgba(255,255,255,.65);font-weight:500;}
+.desktop-clock{color:rgba(255,255,255,.7);font-family:var(--font-mono,monospace);font-size:.82em;text-align:right;}
+.desktop-clock-time{font-size:1.6em;font-weight:800;color:#fff;letter-spacing:.02em;}
+.desktop-icons{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:20px;align-content:center;max-width:420px;margin:0 auto;width:100%;}
+.desktop-icon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:14px;cursor:pointer;border:2px solid transparent;background:transparent;color:#fff;transition:all .2s;-webkit-tap-highlight-color:transparent;}
+.desktop-icon{cursor:default;}
+.desktop-icon:hover .desktop-icon-emoji{transform:scale(1.08);}
+.desktop-icon-emoji{font-size:2.4em;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));transition:transform .2s;}
+
+.desktop-icon-label{font-size:.72em;font-weight:700;text-align:center;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.4);max-width:80px;overflow:hidden;text-overflow:ellipsis;}
+.desktop-taskbar{background:rgba(0,0,0,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);}
+.desktop-start{display:flex;align-items:center;gap:6px;padding:8px 20px;border-radius:10px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:.9em;cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.desktop-start:hover{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.6);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.3);}
+.desktop-taskbar-info{color:rgba(255,255,255,.75);font-size:.78em;font-family:var(--font-mono,monospace);font-weight:600;}
+@media(max-width:420px){.desktop-icons{grid-template-columns:repeat(3,1fr);gap:6px;padding:16px 12px;}.desktop-icon-emoji{font-size:2em;}.desktop-icon-label{font-size:.68em;}}
 </style>
 </head>
 <body>
+<div class="desktop-landing" id="desktopLanding">
+  <div class="desktop-top">
+    <div class="desktop-greeting">
+      <div class="desktop-greeting-name" id="deskGreetName"></div>
+      <div class="desktop-greeting-msg" id="deskGreetMsg"></div>
+    </div>
+    <div class="desktop-clock">
+      <div class="desktop-clock-time" id="deskClockTime"></div>
+      <div id="deskClockDate"></div>
+    </div>
+  </div>
+  <div class="desktop-icons" id="deskIcons">
+    <button class="desktop-icon" data-desk="learn"><span class="desktop-icon-emoji">📚</span><span class="desktop-icon-label">Learn</span></button>
+    <button class="desktop-icon" data-desk="practice"><span class="desktop-icon-emoji">⚔️</span><span class="desktop-icon-label">Practice</span></button>
+    <button class="desktop-icon" data-desk="arena"><span class="desktop-icon-emoji">⚡</span><span class="desktop-icon-label">Battle Arena</span></button>
+    <button class="desktop-icon" data-desk="tools"><span class="desktop-icon-emoji">🛠️</span><span class="desktop-icon-label">Quick Tools</span></button>
+    <button class="desktop-icon" data-desk="progress"><span class="desktop-icon-emoji">📊</span><span class="desktop-icon-label">My Progress</span></button>
+    <button class="desktop-icon" data-desk="daily"><span class="desktop-icon-emoji">🏆</span><span class="desktop-icon-label">Daily Challenge</span></button>
+    <button class="desktop-icon" data-desk="search"><span class="desktop-icon-emoji">🔍</span><span class="desktop-icon-label">Search</span></button>
+    <button class="desktop-icon" data-desk="games"><span class="desktop-icon-emoji">🎮</span><span class="desktop-icon-label">Games</span></button>
+  </div>
+  <div id="deskQuote" style="text-align:center;padding:0 20px;margin-bottom:8px;"><p style="font-size:.78em;color:rgba(255,255,255,.45);font-style:italic;margin:0;line-height:1.4;"></p></div>
+  <div class="desktop-taskbar">
+    <button class="desktop-start" id="deskStartBtn">🚀 Start</button>
+    <div class="desktop-taskbar-info" id="deskTaskbarInfo"></div>
+  </div>
+</div>
+
 <div aria-hidden="true" id="eyeProtectOverlay"></div>
 <div class="topbar">
 <button class="menu-toggle" id="menuToggle" type="button">☰ Standards</button>
@@ -12689,6 +12741,87 @@ function slotGameOver(){
 function slotStatusLine(){try{var d=JSON.parse(localStorage.getItem('dipifr_slot')||'{}');if(!d.totalSpins)return'Try your luck!';return d.totalSpins+' spins \u2022 Best: '+d.bestCoins+' coins';}catch(e){return '';}}
 
 function bnavSet(el){document.querySelectorAll('.bottom-nav-btn').forEach(function(b){b.classList.remove('bnav-active');});if(el)el.classList.add('bnav-active');}
+
+/* ===== Desktop Landing JS ===== */
+(function(){
+  var desk=document.getElementById('desktopLanding');
+  if(!desk)return;
+
+  // Greeting
+  function deskSetGreeting(){
+    var hr=new Date().getHours();
+    var name=(typeof getStudentName==='function'?getStudentName():'')||'';
+    var nameEl=document.getElementById('deskGreetName');
+    var msgEl=document.getElementById('deskGreetMsg');
+    if(nameEl)nameEl.textContent=name?name:'Welcome';
+    var msg='';
+    if(hr>=5&&hr<12)msg='\u2600\uFE0F Good morning! Ready to study?';
+    else if(hr>=12&&hr<17)msg='\u2615 Good afternoon! Quick revision?';
+    else if(hr>=17&&hr<22)msg='\uD83C\uDF19 Good evening! Best time to focus.';
+    else msg='\uD83D\uDCA4 Late night session? Let\'s go!';
+    if(msgEl)msgEl.textContent=msg;
+  }
+
+  // Clock
+  function deskUpdateClock(){
+    var now=new Date();
+    var timeEl=document.getElementById('deskClockTime');
+    var dateEl=document.getElementById('deskClockDate');
+    if(timeEl)timeEl.textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    if(dateEl){
+      var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      dateEl.textContent=days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()];
+    }
+    var info=document.getElementById('deskTaskbarInfo');
+    if(info)info.textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' \u2022 DipIFR Dec 2026';
+  }
+
+  // Only show desktop on first visit this session
+  try{
+    if(sessionStorage.getItem('dipifr_desk_shown')){
+      desk.style.display='none';
+      return;
+    }
+  }catch(e){}
+
+  deskSetGreeting();
+  deskUpdateClock();
+  setInterval(deskUpdateClock,30000);
+  // Desktop motivational quote
+  var deskQuotes=[
+    'The expert in anything was once a beginner.',
+    'Small daily progress leads to big results.',
+    'Every standard you master is one less to worry about.',
+    'Consistency beats intensity. Show up every day.',
+    'You don\'t have to be perfect, just prepared.',
+    'The exam tests understanding, not memorisation.',
+    'One more question today = one less surprise in the exam.',
+    'Focus on the process. The result will follow.',
+    '\u0627\u0644\u0644\u064A \u0628\u064A\u0630\u0627\u0643\u0631 \u0634\u0648\u064A\u0629 \u0643\u0644 \u064A\u0648\u0645 \u0628\u064A\u0648\u0635\u0644 \u0642\u0628\u0644 \u0627\u0644\u0644\u064A \u0628\u064A\u0630\u0627\u0643\u0631 \u0643\u062A\u064A\u0631 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629',
+    'Trust the process. You are closer than you think.',
+    'IFRS is a language. The more you speak it, the more fluent you become.',
+    'The examiner rewards structure, not length.'
+  ];
+  var dqEl=document.getElementById('deskQuote');
+  if(dqEl){var q=deskQuotes[Math.floor(Math.random()*deskQuotes.length)];dqEl.querySelector('p').textContent='\u201C '+q+' \u201D';}
+
+
+  // Close desktop
+  function deskClose(){
+    desk.classList.add('desktop-hidden');
+    setTimeout(function(){desk.style.display='none';},400);
+    try{sessionStorage.setItem('dipifr_desk_shown','1');}catch(e){}
+  }
+
+  // Icons are decorative only — entry is through Start button
+
+  // Start button = same as clicking anywhere to enter
+  document.getElementById('deskStartBtn').addEventListener('click',function(){
+    deskClose();
+    setTimeout(function(){renderHome();},450);
+  });
+})();
 </script>
 <div class="welcome-name-overlay" id="welcomeNameOverlay" style="display:none;">
 <div class="welcome-name-card">
