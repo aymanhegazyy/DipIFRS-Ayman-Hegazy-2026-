@@ -8479,12 +8479,12 @@ function setHomeGreeting(){
     var name=(typeof getStudentName==="function"?getStudentName():"");
     var safeName=String(name||"").replace(/[&<>"\']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[ch];});
     var namePart=safeName?(" يا "+safeName):"";
-    var msg;
-    if(h>=5&&h<12) msg="&#127749; صباح الخير"+namePart+"، جاهز تقرّب خطوة من <b>DipIFR</b> النهارده؟";
-    else if(h>=12&&h<17) msg="&#9728;&#65039; وسط يومك"+namePart+"، دقيقتين كفاية تقرّبك من <b>DipIFR</b>";
-    else if(h>=17&&h<22) msg="&#127769; آخر اليوم"+namePart+"، أقوى وقت تقرّب فيه من <b>DipIFR</b>";
-    else msg="&#128164; لسه صاحي"+(safeName?" يا "+safeName:"")+"؟ خطوة واحدة كمان تقرّبك من <b>DipIFR</b>";
-    el.innerHTML=msg;
+    var line1,line2;
+    if(h>=5&&h<12){line1="&#127749; صباح الخير";line2="جاهز تقرّب خطوة من DipIFR النهارده؟";}
+    else if(h>=12&&h<17){line1="&#9728;&#65039; أهلاً بيك";line2="دقيقتين كفاية تقرّبك من DipIFR";}
+    else if(h>=17&&h<22){line1="&#127769; مساء الخير";line2="أقوى وقت تقرّب فيه من DipIFR";}
+    else{line1="&#128164; لسه صاحي؟";line2="خطوة واحدة كمان تقرّبك من DipIFR";}
+    el.innerHTML=(safeName?'<div style="font-size:.82em;color:var(--ink-soft);margin-bottom:2px;">'+safeName+'</div>':'')+'<div style="font-size:1.1em;font-weight:800;margin-bottom:2px;" dir="rtl">'+line1+'</div><div style="font-size:.85em;color:var(--ink-soft);" dir="rtl">'+line2+'</div>';
   }
   try{
     var fireEl=document.querySelector(".tc-fire");
