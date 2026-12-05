@@ -3407,6 +3407,26 @@ body[data-lang="ar"] #contentWrap ul,body[data-lang="ar"] #contentWrap ol{paddin
 .desktop-start:hover{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.6);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.3);}
 .desktop-taskbar-info{color:rgba(255,255,255,.75);font-size:.78em;font-family:var(--font-mono,monospace);font-weight:600;}
 @media(max-width:420px){.desktop-icons{grid-template-columns:repeat(3,1fr);gap:6px;padding:16px 12px;}.desktop-icon-emoji{font-size:2em;}.desktop-icon-label{font-size:.68em;}}
+
+/* ===== Ayman's Card Modal ===== */
+.acard-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none;}
+.acard-overlay.acard-show{opacity:1;pointer-events:all;}
+.acard-modal{background:linear-gradient(165deg,#0f172a 0%,#1e3a5f 60%,#2d5a8f 100%);border-radius:24px;padding:32px 28px;max-width:340px;width:90%;text-align:center;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.9);transition:transform .3s;position:relative;}
+.acard-overlay.acard-show .acard-modal{transform:scale(1);}
+.acard-close{position:absolute;top:12px;right:14px;background:none;border:none;color:rgba(255,255,255,.5);font-size:1.3em;cursor:pointer;padding:4px;line-height:1;}
+.acard-close:hover{color:#fff;}
+.acard-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:1.8em;font-weight:900;margin:0 auto 12px;border:3px solid rgba(255,255,255,.3);color:#78350f;}
+.acard-name{font-size:1.3em;font-weight:800;margin-bottom:2px;}
+.acard-cma{color:#fbbf24;font-style:italic;font-weight:700;}
+.acard-title{font-size:.82em;color:rgba(255,255,255,.65);margin-bottom:16px;}
+.acard-divider{height:1px;background:rgba(255,255,255,.12);margin:0 20px 16px;}
+.acard-links{display:flex;flex-direction:column;gap:10px;}
+.acard-link{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:.88em;font-weight:600;transition:all .2s;}
+.acard-link:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.25);}
+.acard-link-icon{font-size:1.3em;width:28px;text-align:center;}
+.acard-link-wa{border-color:rgba(37,211,102,.3);}.acard-link-wa:hover{background:rgba(37,211,102,.15);}
+.acard-link-li{border-color:rgba(10,102,194,.3);}.acard-link-li:hover{background:rgba(10,102,194,.15);}
+.acard-link-em{border-color:rgba(234,179,8,.3);}.acard-link-em:hover{background:rgba(234,179,8,.1);}
 </style>
 </head>
 <body>
@@ -3430,6 +3450,7 @@ body[data-lang="ar"] #contentWrap ul,body[data-lang="ar"] #contentWrap ol{paddin
     <button class="desktop-icon" data-desk="daily"><span class="desktop-icon-emoji">🏆</span><span class="desktop-icon-label">Daily Challenge</span></button>
     <button class="desktop-icon" data-desk="search"><span class="desktop-icon-emoji">🔍</span><span class="desktop-icon-label">Search</span></button>
     <button class="desktop-icon" data-desk="games"><span class="desktop-icon-emoji">🎮</span><span class="desktop-icon-label">Games</span></button>
+    <button class="desktop-icon" data-desk="card" id="deskCardBtn" style="cursor:pointer;"><span class="desktop-icon-emoji">💼</span><span class="desktop-icon-label">Ayman's Card</span></button>
   </div>
   <div id="deskQuote" style="text-align:center;padding:0 20px;margin-bottom:8px;"><p style="font-size:.78em;color:rgba(255,255,255,.45);font-style:italic;margin:0;line-height:1.4;"></p></div>
   <div class="desktop-taskbar">
@@ -7033,6 +7054,16 @@ const c='<div class="home-teal-theme">'
 +'<div class="home-tab-content" id="homeTabArena">'+buildArenaOnlyHtml()+'</div>'
 +'<div class="home-tab-content" id="homeTabProgress"><div style="text-align:center;padding:20px;"><p style="color:var(--ink-soft);margin-bottom:12px;">Loading progress...</p></div></div>'
 +renderQuoteHtml('mq-home-subtle')
++'<div class="home-contact-footer" style="text-align:center;padding:20px 16px;margin-top:16px;background:rgba(15,23,42,.04);border-radius:16px;border:1px solid var(--border);">'
++'<div style="font-size:1.1em;font-weight:800;margin-bottom:2px;">Ayman Hegazy, <span style="color:#d97706;font-style:italic;">CMA\u00AE</span></div>'
++'<div style="font-size:.82em;color:var(--ink-soft);margin-bottom:12px;">Financial Manager \u00B7 Accounting Manager</div>'
++'<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px;">'
++'<a href="tel:+201068686561" style="display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:8px;background:var(--card);border:1.5px solid var(--border);color:var(--ink);text-decoration:none;font-size:.82em;font-weight:600;">\uD83D\uDCDE 01068686561</a>'
++'<a href="https://wa.me/201068686561" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:8px;background:#25d366;border:none;color:#fff;text-decoration:none;font-size:.82em;font-weight:700;">\uD83D\uDCAC WhatsApp</a>'
++'<a href="https://www.linkedin.com/in/ayman-hegazyy" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:8px;background:#0a66c2;border:none;color:#fff;text-decoration:none;font-size:.82em;font-weight:700;">in LinkedIn</a>'
++'</div>'
++'<div style="font-size:.78em;color:var(--ink-soft);">\u2709 ayman.hegazyy@yahoo.com</div>'
++'</div>'
 +'<div class="home-rate-link"><a href="https://forms.gle/GJH5xphzMgVZiAmm9" target="_blank" rel="noopener">\u2B50 Enjoying this guide? Rate it here \u2014 takes 10 seconds</a></div></div>';document.getElementById("contentWrap").innerHTML=c,document.getElementById("mainContent").scrollTop=0,renderList(),setHomeGreeting(),(typeof checkResumeSession==="function"&&checkResumeSession()),document.querySelectorAll(".tool-card:not(.practice-select-card)").forEach(function(e){e.addEventListener("click",function(){const t=parseInt(e.getAttribute("data-tool-idx"),10);i[t].action()})});
 (function(){
   document.querySelectorAll(".rc-collapse-head").forEach(function(btn){
@@ -12807,6 +12838,7 @@ function bnavSet(el){document.querySelectorAll('.bottom-nav-btn').forEach(functi
   if(dqEl){var q=deskQuotes[Math.floor(Math.random()*deskQuotes.length)];dqEl.querySelector('p').textContent='\u201C '+q+' \u201D';}
 
 
+
   // Close desktop
   function deskClose(){
     desk.classList.add('desktop-hidden');
@@ -12821,6 +12853,29 @@ function bnavSet(el){document.querySelectorAll('.bottom-nav-btn').forEach(functi
     deskClose();
     setTimeout(function(){renderHome();},450);
   });
+})();
+
+/* Ayman's Card - standalone handlers */
+(function(){
+  function initCard(){
+    var cardBtn=document.getElementById('deskCardBtn');
+    if(cardBtn){cardBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var ov=document.getElementById('acardOverlay');
+      if(ov)ov.classList.add('acard-show');
+    });}
+    var cardClose=document.getElementById('acardClose');
+    if(cardClose){cardClose.addEventListener('click',function(e){
+      e.stopPropagation();
+      document.getElementById('acardOverlay').classList.remove('acard-show');
+    });}
+    var cardOv=document.getElementById('acardOverlay');
+    if(cardOv){cardOv.addEventListener('click',function(ev){
+      if(ev.target===cardOv)cardOv.classList.remove('acard-show');
+    });}
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initCard);}
+  else{initCard();}
 })();
 </script>
 <div class="welcome-name-overlay" id="welcomeNameOverlay" style="display:none;">
@@ -12841,5 +12896,21 @@ function bnavSet(el){document.querySelectorAll('.bottom-nav-btn').forEach(functi
 <button class="bottom-nav-btn" data-bnav="progress" onclick="renderProgressDashboard();bnavSet(this);"><span class="bottom-nav-icon">&#128202;</span>Progress</button>
 </div>
 </nav>
+
+<div class="acard-overlay" id="acardOverlay">
+  <div class="acard-modal">
+    <button class="acard-close" id="acardClose">&times;</button>
+    <div class="acard-avatar">AH</div>
+    <div class="acard-name">Ayman Hegazy, <span class="acard-cma">CMA&reg;</span></div>
+    <div class="acard-title">Financial Manager &middot; Accounting Manager</div>
+    <div class="acard-divider"></div>
+    <div class="acard-links">
+      <a href="tel:+201068686561" class="acard-link"><span class="acard-link-icon">&#128222;</span>01068686561</a>
+      <a href="https://wa.me/201068686561" target="_blank" rel="noopener" class="acard-link acard-link-wa"><span class="acard-link-icon">&#128172;</span>WhatsApp</a>
+      <a href="https://www.linkedin.com/in/ayman-hegazyy" target="_blank" rel="noopener" class="acard-link acard-link-li"><span class="acard-link-icon">&#128279;</span>LinkedIn</a>
+      <a href="mailto:ayman.hegazyy@yahoo.com" class="acard-link acard-link-em"><span class="acard-link-icon">&#9993;</span>ayman.hegazyy@yahoo.com</a>
+    </div>
+  </div>
+</div>
 </body>
 </html>
