@@ -3424,24 +3424,30 @@ body[data-lang="ar"] #contentWrap ul,body[data-lang="ar"] #contentWrap ol{paddin
 @media(max-width:420px){.desktop-icons{grid-template-columns:repeat(3,1fr);gap:6px;padding:16px 12px;}.desktop-icon-emoji{font-size:2em;}.desktop-icon-label{font-size:.68em;}}
 
 /* ===== Ayman's Card Modal ===== */
-.acard-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none;}
+.acard-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none;}
 .acard-overlay.acard-show{opacity:1;pointer-events:all;}
-.acard-modal{background:linear-gradient(165deg,#0f172a 0%,#1e3a5f 60%,#2d5a8f 100%);border-radius:24px;padding:32px 28px;max-width:340px;width:90%;text-align:center;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.9);transition:transform .3s;position:relative;}
+.acard-modal{background:#fff;border-radius:20px;padding:28px 24px 24px;max-width:380px;width:92%;text-align:center;color:#1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:scale(.9);transition:transform .3s;position:relative;}
 .acard-overlay.acard-show .acard-modal{transform:scale(1);}
-.acard-close{position:absolute;top:12px;right:14px;background:none;border:none;color:rgba(255,255,255,.5);font-size:1.3em;cursor:pointer;padding:4px;line-height:1;}
-.acard-close:hover{color:#fff;}
-.acard-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:1.8em;font-weight:900;margin:0 auto 12px;border:3px solid rgba(255,255,255,.3);color:#78350f;}
-.acard-name{font-size:1.3em;font-weight:800;margin-bottom:2px;}
-.acard-cma{color:#fbbf24;font-style:italic;font-weight:700;}
-.acard-title{font-size:.82em;color:rgba(255,255,255,.65);margin-bottom:16px;}
-.acard-divider{height:1px;background:rgba(255,255,255,.12);margin:0 20px 16px;}
-.acard-links{display:flex;flex-direction:column;gap:10px;}
-.acard-link{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:.88em;font-weight:600;transition:all .2s;}
-.acard-link:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.25);}
-.acard-link-icon{font-size:1.3em;width:28px;text-align:center;}
-.acard-link-wa{border-color:rgba(37,211,102,.3);}.acard-link-wa:hover{background:rgba(37,211,102,.15);}
-.acard-link-li{border-color:rgba(10,102,194,.3);}.acard-link-li:hover{background:rgba(10,102,194,.15);}
-.acard-link-em{border-color:rgba(234,179,8,.3);}.acard-link-em:hover{background:rgba(234,179,8,.1);}
+.acard-close{position:absolute;top:14px;right:16px;background:#f3f4f6;border:none;color:#666;font-size:1.1em;cursor:pointer;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.acard-close:hover{background:#e5e7eb;color:#333;}
+.acard-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#d97706,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:2.2em;font-weight:900;margin:0 auto 14px;border:3.5px solid #d97706;color:#fff;letter-spacing:1px;}
+.acard-name{font-size:1.25em;font-weight:800;margin-bottom:3px;color:#1a1a1a;}
+.acard-cma{color:#d97706;font-style:italic;font-weight:700;}
+.acard-title{font-size:.82em;color:#666;margin-bottom:16px;}
+.acard-divider{height:1px;background:#e5e7eb;margin:0 16px 14px;}
+.acard-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #f3f4f6;text-align:left;}
+.acard-row:last-child{border-bottom:none;}
+.acard-row-icon{font-size:1.2em;width:24px;text-align:center;flex-shrink:0;color:#888;}
+.acard-row-text{flex:1;font-size:.9em;color:#333;font-weight:500;}
+.acard-row-text a{color:#333;text-decoration:none;}.acard-row-text a:hover{color:#d97706;}
+.acard-row-actions{display:flex;gap:6px;}
+.acard-btn{padding:6px 16px;border-radius:20px;font-size:.78em;font-weight:700;text-decoration:none;border:1.5px solid #ddd;color:#333;background:#fff;transition:all .2s;display:inline-flex;align-items:center;gap:4px;}
+.acard-btn:hover{border-color:#bbb;}
+.acard-btn-wa{background:#25d366;border-color:#25d366;color:#fff;}.acard-btn-wa:hover{background:#1da851;}
+.acard-row-li .acard-row-icon{color:#0a66c2;}
+.acard-row-fb .acard-row-icon{color:#1877f2;}
+.acard-save{display:block;margin:16px 16px 0;padding:12px;border-radius:12px;background:#d97706;color:#fff;font-size:.9em;font-weight:700;text-align:center;border:none;cursor:pointer;text-decoration:none;transition:background .2s;}
+.acard-save:hover{background:#b45309;}
 </style>
 </head>
 <body>
@@ -12895,6 +12901,17 @@ function bnavSet(el){document.querySelectorAll('.bottom-nav-btn').forEach(functi
     if(cardOv){cardOv.addEventListener('click',function(ev){
       if(ev.target===cardOv)cardOv.classList.remove('acard-show');
     });}
+    var vcfBtn=document.getElementById('acardVcf');
+    if(vcfBtn){vcfBtn.addEventListener('click',function(e){
+      e.preventDefault();
+      var vcf='BEGIN:VCARD\nVERSION:3.0\nFN:Ayman Hegazy\nTITLE:Financial Manager / Accounting Manager\nTEL;TYPE=CELL:+201068686561\nEMAIL:ayman.hegazyy@yahoo.com\nURL:https://www.linkedin.com/in/ayman-hegazyy\nEND:VCARD';
+      var blob=new Blob([vcf],{type:'text/vcard'});
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='Ayman_Hegazy.vcf';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });}
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initCard);}
   else{initCard();}
@@ -12926,11 +12943,27 @@ function bnavSet(el){document.querySelectorAll('.bottom-nav-btn').forEach(functi
     <div class="acard-name">Ayman Hegazy, <span class="acard-cma">CMA&reg;</span></div>
     <div class="acard-title">Financial Manager &middot; Accounting Manager</div>
     <div class="acard-divider"></div>
-    <div class="acard-links">
-      <a href="tel:+201068686561" class="acard-link"><span class="acard-link-icon">&#128222;</span>01068686561</a>
-      <a href="https://wa.me/201068686561" target="_blank" rel="noopener" class="acard-link acard-link-wa"><span class="acard-link-icon">&#128172;</span>WhatsApp</a>
-      <a href="https://www.linkedin.com/in/ayman-hegazyy" target="_blank" rel="noopener" class="acard-link acard-link-li"><span class="acard-link-icon">&#128279;</span>LinkedIn</a>
-      <a href="mailto:ayman.hegazyy@yahoo.com" class="acard-link acard-link-em"><span class="acard-link-icon">&#9993;</span>ayman.hegazyy@yahoo.com</a>
+    <div class="acard-row">
+      <span class="acard-row-icon">&#128222;</span>
+      <span class="acard-row-text">01068686561</span>
+      <div class="acard-row-actions">
+        <a href="tel:+201068686561" class="acard-btn">Call</a>
+        <a href="https://wa.me/201068686561" target="_blank" rel="noopener" class="acard-btn acard-btn-wa">&#128172; WhatsApp</a>
+      </div>
+    </div>
+    <div class="acard-row">
+      <span class="acard-row-icon">&#9993;</span>
+      <span class="acard-row-text"><a href="mailto:ayman.hegazyy@yahoo.com">ayman.hegazyy@yahoo.com</a></span>
+    </div>
+    <div class="acard-row acard-row-li">
+      <span class="acard-row-icon">&#128188;</span>
+      <span class="acard-row-text"><a href="https://www.linkedin.com/in/ayman-hegazyy" target="_blank" rel="noopener">LinkedIn</a></span>
+    </div>
+    <div class="acard-row acard-row-fb">
+      <span class="acard-row-icon">&#128214;</span>
+      <span class="acard-row-text"><a href="https://www.facebook.com/share/1CKo4rFxCV/" target="_blank" rel="noopener">Facebook</a></span>
+    </div>
+    <a href="#" class="acard-save" id="acardVcf">&#128197; Save contact</a>
     </div>
   </div>
 </div>
