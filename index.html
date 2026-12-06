@@ -3423,6 +3423,37 @@ body[data-lang="ar"] #contentWrap ul,body[data-lang="ar"] #contentWrap ol{paddin
 .desktop-taskbar-info{color:rgba(255,255,255,.75);font-size:.78em;font-family:var(--font-mono,monospace);font-weight:600;}
 @media(max-width:420px){.desktop-icons{grid-template-columns:repeat(3,1fr);gap:6px;padding:16px 12px;}.desktop-icon-emoji{font-size:2em;}.desktop-icon-label{font-size:.68em;}}
 
+/* Desktop Landing - large screens */
+@media(min-width:860px){
+.desktop-top{padding:28px 40px;}
+.desktop-greeting-name{font-size:1.8em;}
+.desktop-greeting-msg{font-size:1.05em;}
+.desktop-clock-time{font-size:2.8em;}
+.desktop-clock{font-size:1em;}
+.desktop-icons{max-width:700px;gap:20px;padding:40px;}
+.desktop-icon{padding:20px 12px;border-radius:16px;}
+.desktop-icon-emoji{font-size:3.6em;}
+.desktop-icon-label{font-size:.88em;max-width:110px;}
+.desktop-taskbar{padding:14px 32px;}
+.desktop-start{padding:10px 28px;font-size:1em;border-radius:12px;}
+.desktop-taskbar-info{font-size:.9em;}
+#deskQuote{font-size:1.05em !important;}
+}
+@media(min-width:1200px){
+.desktop-top{padding:36px 60px;}
+.desktop-greeting-name{font-size:2.1em;}
+.desktop-greeting-msg{font-size:1.15em;}
+.desktop-clock-time{font-size:3.4em;}
+.desktop-clock{font-size:1.1em;}
+.desktop-icons{max-width:900px;gap:28px;padding:50px 60px;}
+.desktop-icon{padding:24px 16px;}
+.desktop-icon-emoji{font-size:4.2em;}
+.desktop-icon-label{font-size:.95em;max-width:130px;}
+.desktop-taskbar{padding:16px 48px;}
+.desktop-start{padding:12px 32px;font-size:1.05em;}
+.desktop-taskbar-info{font-size:.95em;}
+#deskQuote{font-size:1.15em !important;}
+}
 /* ===== Ayman's Card Modal ===== */
 .acard-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none;}
 .acard-overlay.acard-show{opacity:1;pointer-events:all;}
