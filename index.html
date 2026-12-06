@@ -3400,60 +3400,57 @@ body[data-lang="ar"] #contentWrap ul,body[data-lang="ar"] #contentWrap ol{paddin
 }
 
 /* ===== Desktop Landing ===== */
-.desktop-landing{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0a1526 0%,#1e3a5f 55%,#2d5a8f 100%);display:flex;flex-direction:column;overflow:hidden;transition:opacity .4s ease;}
+.desktop-landing{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#0a1526 0%,#162544 40%,#1e3a5f 70%,#2d5a8f 100%);display:flex;flex-direction:column;overflow:hidden;transition:opacity .4s ease;}
 .desktop-landing.desktop-hidden{opacity:0;pointer-events:none;}
-.desktop-landing::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(251,146,60,.25),transparent 70%);pointer-events:none;}
-.desktop-landing::before{content:'';position:absolute;left:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.2),transparent 70%);pointer-events:none;}
-.desktop-top{padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start;}
-.desktop-greeting{color:#fff;}
-.desktop-greeting-name{font-size:1.3em;font-weight:800;margin-bottom:2px;font-family:var(--font-display,inherit);}
-.desktop-greeting-msg{font-size:.85em;color:rgba(255,255,255,.65);font-weight:500;}
-.desktop-clock{color:rgba(255,255,255,.7);font-family:var(--font-mono,monospace);font-size:.82em;text-align:right;}
-.desktop-clock-time{font-size:1.6em;font-weight:800;color:#fff;letter-spacing:.02em;}
-.desktop-icons{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:20px;align-content:center;max-width:420px;margin:0 auto;width:100%;}
-.desktop-icon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:14px;cursor:pointer;border:2px solid transparent;background:transparent;color:#fff;transition:all .2s;-webkit-tap-highlight-color:transparent;}
-.desktop-icon{cursor:default;}
-.desktop-icon:hover .desktop-icon-emoji{transform:scale(1.08);}
-.desktop-icon-emoji{font-size:2.4em;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));transition:transform .2s;}
-
-.desktop-icon-label{font-size:.72em;font-weight:700;text-align:center;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.4);max-width:80px;overflow:hidden;text-overflow:ellipsis;}
-.desktop-taskbar{background:rgba(0,0,0,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);}
-.desktop-start{display:flex;align-items:center;gap:8px;padding:10px 24px;border-radius:12px;border:none;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-weight:800;font-size:.95em;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(99,102,241,.4);}
-.desktop-start:hover{background:linear-gradient(135deg,#4f46e5,#7c3aed);transform:translateY(-2px);box-shadow:0 6px 20px rgba(99,102,241,.5);}
-.desktop-taskbar-info{color:rgba(255,255,255,.75);font-size:.78em;font-family:var(--font-mono,monospace);font-weight:600;}
-@media(max-width:420px){.desktop-icons{grid-template-columns:repeat(3,1fr);gap:6px;padding:16px 12px;}.desktop-icon-emoji{font-size:2em;}.desktop-icon-label{font-size:.68em;}}
-
-/* Desktop Landing - large screens */
-@media(min-width:860px){
-.desktop-top{padding:28px 40px;}
-.desktop-greeting-name{font-size:1.8em;}
-.desktop-greeting-msg{font-size:1.05em;}
-.desktop-clock-time{font-size:2.8em;}
-.desktop-clock{font-size:1em;}
-.desktop-icons{max-width:700px;gap:20px;padding:40px;}
-.desktop-icon{padding:20px 12px;border-radius:16px;}
-.desktop-icon-emoji{font-size:3.6em;}
-.desktop-icon-label{font-size:.88em;max-width:110px;}
-.desktop-taskbar{padding:14px 32px;}
-.desktop-start{padding:10px 28px;font-size:1em;border-radius:12px;}
-.desktop-taskbar-info{font-size:.9em;}
-#deskQuote{font-size:1.05em !important;}
+.desktop-body{flex:1;display:flex;position:relative;overflow:hidden;}
+.desktop-left{width:340px;padding:28px 20px;display:flex;flex-direction:column;gap:12px;overflow:visible;}
+.desktop-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;}
+.desktop-right{position:absolute;top:0;right:0;padding:28px 32px;text-align:right;}
+.desktop-right-bottom{position:absolute;bottom:60px;right:32px;text-align:right;}
+.desktop-clock-time{font-size:4em;font-weight:800;color:#fff;font-family:var(--font-mono,monospace);letter-spacing:.02em;line-height:1;}
+.desktop-clock-date{font-size:1em;color:rgba(255,255,255,.6);font-family:var(--font-mono,monospace);margin-top:4px;}
+.desktop-greeting-text{font-size:2.2em;font-weight:800;color:#fff;line-height:1.3;margin-bottom:12px;}
+.desktop-greeting-sub{font-size:1em;color:rgba(255,255,255,.55);margin-bottom:24px;}
+.desktop-icon{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border-radius:16px;cursor:default;border:none;background:transparent;color:#fff;transition:all .2s;-webkit-tap-highlight-color:transparent;width:100px;}
+.desktop-icon:hover{background:rgba(255,255,255,.08);}
+.desktop-icon-bg{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8em;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));}
+.desktop-icon-label{font-size:.78em;font-weight:600;text-align:center;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.4);max-width:90px;}
+.desktop-icons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+.desk-contact{color:#fff;font-family:var(--font-mono,monospace);}
+.desk-contact-name{font-size:1.1em;font-weight:800;margin-bottom:2px;}
+.desk-contact-name em{color:var(--accent,#d97706);font-style:italic;}
+.desk-contact-title{font-size:.78em;color:rgba(255,255,255,.55);margin-bottom:8px;}
+.desk-contact-btns{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:6px;}
+.desk-contact-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:16px;font-size:.75em;font-weight:700;text-decoration:none;color:#fff;transition:all .2s;}
+.desk-contact-btn.dcb-phone{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);}
+.desk-contact-btn.dcb-wa{background:#25d366;}
+.desk-contact-btn.dcb-li{background:#0a66c2;}
+.desk-contact-email{font-size:.75em;color:rgba(255,255,255,.5);margin-bottom:6px;}
+.desk-contact-email a{color:rgba(255,255,255,.6);text-decoration:none;}
+.desk-contact-motto{font-size:.72em;color:rgba(255,255,255,.35);font-style:italic;}
+.desktop-taskbar{background:rgba(0,0,0,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 20px;display:flex;align-items:center;gap:12px;border-top:1px solid rgba(255,255,255,.1);}
+.desktop-start{display:flex;align-items:center;gap:8px;padding:8px 22px;border-radius:10px;border:none;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-weight:800;font-size:.9em;cursor:pointer;transition:all .2s;box-shadow:0 3px 12px rgba(99,102,241,.4);}
+.desktop-start:hover{background:linear-gradient(135deg,#4f46e5,#7c3aed);transform:translateY(-1px);box-shadow:0 5px 16px rgba(99,102,241,.5);}
+.desktop-taskbar-icons{display:flex;gap:4px;margin-left:8px;}
+.desktop-taskbar-icon{width:32px;height:32px;border-radius:6px;background:rgba(255,255,255,.08);border:none;color:#fff;font-size:.9em;cursor:default;display:flex;align-items:center;justify-content:center;}
+.desktop-taskbar-right{margin-left:auto;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.7);font-family:var(--font-mono,monospace);font-size:.82em;}
+#deskQuote{font-size:1.4em;color:#fff;font-style:italic;letter-spacing:.02em;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.3);}
+@media(max-width:860px){
+.desktop-body{flex-direction:column;}
+.desktop-left{width:100%;padding:16px;flex:0;}
+.desktop-icons-grid{grid-template-columns:repeat(3,1fr);}
+.desktop-center{padding:12px;flex:1;}
+.desktop-greeting-text{font-size:1.4em;}
+.desktop-right{position:static;padding:12px 16px;text-align:center;display:flex;justify-content:space-between;align-items:flex-start;}
+.desktop-right-bottom{position:static;text-align:center;padding:8px 16px;}
+.desk-contact-btns{justify-content:center;}
+.desktop-clock-time{font-size:2em;}
+.desktop-icon-bg{width:44px;height:44px;font-size:1.4em;}
+.desktop-icon{width:auto;padding:8px;}
+.desktop-icon-label{font-size:.7em;}
 }
-@media(min-width:1200px){
-.desktop-top{padding:36px 60px;}
-.desktop-greeting-name{font-size:2.1em;}
-.desktop-greeting-msg{font-size:1.15em;}
-.desktop-clock-time{font-size:3.4em;}
-.desktop-clock{font-size:1.1em;}
-.desktop-icons{max-width:900px;gap:28px;padding:50px 60px;}
-.desktop-icon{padding:24px 16px;}
-.desktop-icon-emoji{font-size:4.2em;}
-.desktop-icon-label{font-size:.95em;max-width:130px;}
-.desktop-taskbar{padding:16px 48px;}
-.desktop-start{padding:12px 32px;font-size:1.05em;}
-.desktop-taskbar-info{font-size:.95em;}
-#deskQuote{font-size:1.15em !important;}
-}
+@media(max-width:420px){.desktop-icons-grid{grid-template-columns:repeat(3,1fr);}.desktop-icon-bg{width:40px;height:40px;font-size:1.2em;border-radius:12px;}.desktop-icon-label{font-size:.65em;}}
+
 /* ===== Ayman's Card Modal ===== */
 .acard-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none;}
 .acard-overlay.acard-show{opacity:1;pointer-events:all;}
@@ -3483,31 +3480,53 @@ body[data-lang="ar"] #contentWrap ul,body[data-lang="ar"] #contentWrap ol{paddin
 </head>
 <body>
 <div class="desktop-landing" id="desktopLanding">
-  <div class="desktop-top">
-    <div class="desktop-greeting">
-      <div class="desktop-greeting-name" id="deskGreetName"></div>
-      <div class="desktop-greeting-msg" id="deskGreetMsg"></div>
+  <div class="desktop-body">
+    <div class="desktop-left">
+      <div class="desktop-icons-grid" id="deskIcons">
+        <button class="desktop-icon" data-desk="learn"><span class="desktop-icon-bg" style="background:rgba(99,182,137,.2);">📚</span><span class="desktop-icon-label">Learn</span></button>
+        <button class="desktop-icon" data-desk="practice"><span class="desktop-icon-bg" style="background:rgba(239,83,80,.15);">⚔️</span><span class="desktop-icon-label">Practice</span></button>
+        <button class="desktop-icon" data-desk="arena"><span class="desktop-icon-bg" style="background:rgba(255,167,38,.15);">⚡</span><span class="desktop-icon-label">Battle Arena</span></button>
+        <button class="desktop-icon" data-desk="tools"><span class="desktop-icon-bg" style="background:rgba(156,136,255,.15);">🛠️</span><span class="desktop-icon-label">Quick Tools</span></button>
+        <button class="desktop-icon" data-desk="progress"><span class="desktop-icon-bg" style="background:rgba(66,165,245,.15);">📊</span><span class="desktop-icon-label">My Progress</span></button>
+        <button class="desktop-icon" data-desk="daily"><span class="desktop-icon-bg" style="background:rgba(255,202,40,.15);">🏆</span><span class="desktop-icon-label">Daily Challenge</span></button>
+        <button class="desktop-icon" data-desk="search"><span class="desktop-icon-bg" style="background:rgba(129,212,250,.15);">🔍</span><span class="desktop-icon-label">Search</span></button>
+        <button class="desktop-icon" data-desk="games"><span class="desktop-icon-bg" style="background:rgba(206,147,216,.15);">🎮</span><span class="desktop-icon-label">Games</span></button>
+        <button class="desktop-icon" data-desk="card" id="deskCardBtn" style="cursor:pointer;"><span class="desktop-icon-bg" style="background:rgba(188,143,99,.2);">💼</span><span class="desktop-icon-label">Ayman's Card</span></button>
+      </div>
     </div>
-    <div class="desktop-clock">
+    <div class="desktop-center">
+      <div class="desktop-greeting-text" id="deskGreetText"></div>
+      <div class="desktop-greeting-sub" id="deskGreetSub"></div>
+      <div id="deskQuote" style="margin-top:16px;"><p style="font-size:.85em;color:rgba(255,255,255,.4);font-style:italic;margin:0;line-height:1.4;"></p></div>
+    </div>
+    <div class="desktop-right">
       <div class="desktop-clock-time" id="deskClockTime"></div>
-      <div id="deskClockDate"></div>
+      <div class="desktop-clock-date" id="deskClockDate"></div>
+    </div>
+    <div class="desktop-right-bottom">
+      <div class="desk-contact">
+        <div class="desk-contact-name">Ayman <em>Hegazy,</em> <span style="color:#d97706;font-style:italic;font-weight:700;">CMA&reg;</span></div>
+        <div class="desk-contact-title">Financial Manager &middot; Accounting Manager</div>
+        <div class="desk-contact-btns">
+          <a href="tel:+201068686561" class="desk-contact-btn dcb-phone">&#128222; 01068686561</a>
+          <a href="https://wa.me/201068686561" target="_blank" rel="noopener" class="desk-contact-btn dcb-wa">&#128172; WhatsApp</a>
+          <a href="https://www.linkedin.com/in/ayman-hegazyy" target="_blank" rel="noopener" class="desk-contact-btn dcb-li">in LinkedIn</a>
+        </div>
+        <div class="desk-contact-email"><a href="mailto:ayman.hegazyy@yahoo.com">&#9993; ayman.hegazyy@yahoo.com</a></div>
+        <div class="desk-contact-motto">Built by an accountant, for the accountants of tomorrow</div>
+      </div>
     </div>
   </div>
-  <div class="desktop-icons" id="deskIcons">
-    <button class="desktop-icon" data-desk="learn"><span class="desktop-icon-emoji">📚</span><span class="desktop-icon-label">Learn</span></button>
-    <button class="desktop-icon" data-desk="practice"><span class="desktop-icon-emoji">⚔️</span><span class="desktop-icon-label">Practice</span></button>
-    <button class="desktop-icon" data-desk="arena"><span class="desktop-icon-emoji">⚡</span><span class="desktop-icon-label">Battle Arena</span></button>
-    <button class="desktop-icon" data-desk="tools"><span class="desktop-icon-emoji">🛠️</span><span class="desktop-icon-label">Quick Tools</span></button>
-    <button class="desktop-icon" data-desk="progress"><span class="desktop-icon-emoji">📊</span><span class="desktop-icon-label">My Progress</span></button>
-    <button class="desktop-icon" data-desk="daily"><span class="desktop-icon-emoji">🏆</span><span class="desktop-icon-label">Daily Challenge</span></button>
-    <button class="desktop-icon" data-desk="search"><span class="desktop-icon-emoji">🔍</span><span class="desktop-icon-label">Search</span></button>
-    <button class="desktop-icon" data-desk="games"><span class="desktop-icon-emoji">🎮</span><span class="desktop-icon-label">Games</span></button>
-    <button class="desktop-icon" data-desk="card" id="deskCardBtn" style="cursor:pointer;"><span class="desktop-icon-emoji">💼</span><span class="desktop-icon-label">Ayman's Card</span></button>
-  </div>
-  <div id="deskQuote" style="text-align:center;padding:0 20px;margin-bottom:8px;"><p style="font-size:.78em;color:rgba(255,255,255,.45);font-style:italic;margin:0;line-height:1.4;"></p></div>
   <div class="desktop-taskbar">
-    <button class="desktop-start" id="deskStartBtn">🚀 Start</button>
-    <div class="desktop-taskbar-info" id="deskTaskbarInfo"></div>
+    <button class="desktop-start" id="deskStartBtn">&#9654; Start</button>
+    <div class="desktop-taskbar-icons">
+      <span class="desktop-taskbar-icon">📚</span>
+      <span class="desktop-taskbar-icon">💬</span>
+      <span class="desktop-taskbar-icon">📊</span>
+    </div>
+    <div class="desktop-taskbar-right">
+      <span id="deskTaskbarInfo"></span>
+    </div>
   </div>
 </div>
 
@@ -3702,7 +3721,7 @@ body[data-lang="ar"] #contentWrap ul,body[data-lang="ar"] #contentWrap ol{paddin
 </p></div>
 </div>
 <div class="question-block" data-standards="IFRS 18" data-tq-id="tq-q-2" id="tq-q-2">
-<div class="q-head"><span class="standard-tag">IAS 1 → IFRS 18 UPDATE</span>  —  Statement of profit or loss and other comprehensive income</div>
+<div class="q-head"><span class="standard-tag">IFRS 18</span>  —  Statement of profit or loss and other comprehensive income (IAS 1 topic updated for IFRS 18)</div>
 <div class="q-text">
 <p>Looking through our statement of profit or loss and other comprehensive income, I notice it splits into two distinct sections — one labelled 'profit or loss' and the other 'other comprehensive income' — and that the income tax charge only appears within the first section, with nothing corresponding in the second. This raises three questions:</p><ul><li>What determines whether a given item of income or expense belongs in one section rather than the other?</li><li>Where is the tax attributable to other comprehensive income actually shown?</li><li>Does any of this affect how the performance measures our shareholders care about are calculated?</li></ul>
 </div>
@@ -12891,6 +12910,16 @@ function bnavSet(el){document.querySelectorAll('.bottom-nav-btn').forEach(functi
 
 
 
+  // Re-open desktop from anywhere
+  window.showDesktop=function(){
+    try{sessionStorage.removeItem('dipifr_desk_shown');}catch(e){}
+    desk.style.display='';
+    desk.classList.remove('desktop-hidden');
+    deskSetGreeting();deskUpdateClock();
+    var q=deskQuotes[Math.floor(Math.random()*deskQuotes.length)];
+    var dqp=document.getElementById('deskQuote');
+    if(dqp&&dqp.querySelector('p'))dqp.querySelector('p').textContent='\u201C '+q+' \u201D';
+  };
   // Close desktop
   function deskClose(){
     desk.classList.add('desktop-hidden');
