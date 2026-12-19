@@ -10210,13 +10210,32 @@ function setupSidebarListeners() {
       reader.onload=function(ev){
         try{
           var data=JSON.parse(ev.target.result);
-          if(!data||typeof data!=='object')throw new Error('Invalid file');
+          if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Invalid progress file: expected a JSON object.');
+          if(file.size>10*1024*1024)throw new Error('Progress file is larger than 10 MB.');
+          var isPlainObject=function(v){return !!v&&typeof v==='object'&&!Array.isArray(v);};
+          if(data.answerHistory!==undefined){
+            if(!isPlainObject(data.answerHistory))throw new Error('Invalid answerHistory section.');
+            Object.keys(data.answerHistory).forEach(function(k){var v=data.answerHistory[k];if(!isPlainObject(v)||typeof v.code!=='string'||!Number.isFinite(Number(v.attempts))||Number(v.attempts)<0||typeof v.lastCorrect!=='boolean')throw new Error('Invalid answer history record: '+k);});
+          }
+          if(data.reviewed!==undefined){
+            if(!isPlainObject(data.reviewed))throw new Error('Invalid reviewed section.');
+            Object.keys(data.reviewed).forEach(function(k){var status=data.reviewed[k];if(status===true)data.reviewed[k]='green';else if(status===false)delete data.reviewed[k];else if(['red','yellow','green'].indexOf(status)===-1)throw new Error('Invalid review status for '+k);});
+          }
+          if(data.visits!==undefined&&!isPlainObject(data.visits))throw new Error('Invalid visits section.');
+          if(data.streak!==undefined&&data.streak!==null&&!isPlainObject(data.streak))throw new Error('Invalid streak section.');
+          if(data.lastStandard!==undefined&&data.lastStandard!==null&&typeof data.lastStandard!=='string')throw new Error('Invalid lastStandard value.');
+          if(data.lastStandardTs!==undefined&&data.lastStandardTs!==null&&typeof data.lastStandardTs!=='string')throw new Error('Invalid lastStandardTs value.');
           if(!window._impArmed){window._impArmed=true; var _ib=document.activeElement; if(_ib&&_ib.textContent){_ib.dataset.ot=_ib.textContent; _ib.textContent='⚠️ Tap again to IMPORT'; _ib.style.color='var(--rust)';} setTimeout(function(){window._impArmed=false; if(_ib&&_ib.dataset.ot){_ib.textContent=_ib.dataset.ot; _ib.style.color='';}},4000); return;} window._impArmed=false;
-          if(data.answerHistory){answerHistory=data.answerHistory;try{localStorage.setItem('ayman-ifrs-answer-history',JSON.stringify(answerHistory));}catch(e){}}
-          if(data.reviewed){reviewed=data.reviewed;try{localStorage.setItem('ayman-ifrs-reviewed-standards',JSON.stringify(reviewed));}catch(e){}}
-          if(data.streak)try{localStorage.setItem('dipifr_todays30_streak',JSON.stringify(data.streak));}catch(e){}
-          if(data.visits)try{localStorage.setItem('dipifr_std_visits',JSON.stringify(data.visits));}catch(e){}
-          if(data.lastStandard)try{localStorage.setItem('dipifr_last_standard',data.lastStandard);if(data.lastStandardTs)localStorage.setItem('dipifr_last_standard_ts',data.lastStandardTs);}catch(e){}
+          var storageKeys=['ayman-ifrs-answer-history','ayman-ifrs-reviewed-standards','dipifr_todays30_streak','dipifr_std_visits','dipifr_last_standard','dipifr_last_standard_ts'];
+          var backup={};storageKeys.forEach(function(k){backup[k]=localStorage.getItem(k);});
+          try{
+            if(data.answerHistory!==undefined)localStorage.setItem('ayman-ifrs-answer-history',JSON.stringify(data.answerHistory));
+            if(data.reviewed!==undefined)localStorage.setItem('ayman-ifrs-reviewed-standards',JSON.stringify(data.reviewed));
+            if(data.streak!==undefined)localStorage.setItem('dipifr_todays30_streak',JSON.stringify(data.streak));
+            if(data.visits!==undefined)localStorage.setItem('dipifr_std_visits',JSON.stringify(data.visits));
+            if(data.lastStandard!==undefined){if(data.lastStandard===null)localStorage.removeItem('dipifr_last_standard');else localStorage.setItem('dipifr_last_standard',data.lastStandard);}
+            if(data.lastStandardTs!==undefined){if(data.lastStandardTs===null)localStorage.removeItem('dipifr_last_standard_ts');else localStorage.setItem('dipifr_last_standard_ts',data.lastStandardTs);}
+          }catch(storageError){storageKeys.forEach(function(k){try{if(backup[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,backup[k]);}catch(rollbackError){}});throw new Error('Could not save imported progress; previous saved data was restored where possible. '+(storageError.message||storageError));}
           alert('Progress imported. Reloading…');location.reload();
         }catch(err){alert('Import failed: '+(err.message||err));}
       };
@@ -10315,7 +10334,7 @@ function setupSidebarListeners() {
     var freshest = 0;
     try {
       Object.values(answerHistory || {}).forEach(function(x){
-        var t = x.ts || x.lastTs || x.time || 0;
+        var t = x.lastAttempt || x.ts || x.lastTs || x.time || 0;
         if(typeof t === 'string') t = Date.parse(t) || 0;
         if(t > freshest) freshest = t;
       });
@@ -12825,12 +12844,12 @@ function rktSaveProg(won){
 
 function rktStatusLine(){try{var d=JSON.parse(localStorage.getItem('dipifr_rocket')||'{}');if(!d.played)return'Ready for launch';return d.won+' landings / '+(d.played-d.won)+' crashes';}catch(e){return '';}}
 
-var _bombState={streak:0,best:0,qIdx:0,pool:[],timer:10,interval:null,alive:true};
+var _bombState={streak:0,best:0,qIdx:0,pool:[],timer:10,nextTimer:10,interval:null,alive:true};
 
 function renderTimeBomb(){recordNav(renderTimeBomb,[]);
   activeCode='';
   try{var saved=JSON.parse(localStorage.getItem('dipifr_bomb')||'{}');_bombState.best=saved.best||0;}catch(e){_bombState.best=0;}
-  _bombState={streak:0,best:_bombState.best,qIdx:0,pool:pongShuffle(PONG_DATA),timer:10,interval:null,alive:true};
+  _bombState={streak:0,best:_bombState.best,qIdx:0,pool:pongShuffle(PONG_DATA),timer:10,nextTimer:10,interval:null,alive:true};
   var html='<div class="bomb-wrap">';
   html+='<div class="bomb-hero"><h1>\uD83D\uDCA3 IFRS Time Bomb</h1><p>Answer before it explodes! How long can you survive?</p><p style="font-size:.82em;opacity:.8;">10 seconds per question \u2022 Wrong answer or timeout = \uD83D\uDCA5</p></div>';
   html+='<div class="bomb-arena" id="bombArena">';
@@ -12852,11 +12871,12 @@ function bombStop(){if(_bombState.interval){clearInterval(_bombState.interval);_
 
 function bombServe(){
   if(!_bombState.alive)return;
-  _bombState.timer=10;
+  _bombState.timer=Math.max(10,Math.min(12,Number(_bombState.nextTimer)||10));
+  _bombState.nextTimer=10;
   var icon=document.getElementById('bombIcon');
   if(icon){icon.className='bomb-icon';icon.textContent='\uD83D\uDCA3';}
   var timerEl=document.getElementById('bombTimer');
-  if(timerEl){timerEl.textContent='10.0';timerEl.className='bomb-timer bomb-timer-safe';}
+  if(timerEl){timerEl.textContent=_bombState.timer.toFixed(1);timerEl.className='bomb-timer bomb-timer-safe';}
   var q=_bombState.pool[_bombState.qIdx % _bombState.pool.length];
   var box=document.getElementById('bombQBox');
   box.innerHTML='<div class="bomb-q-std">'+q.std+'</div><div class="bomb-q-text">'+q.q+'</div>'
@@ -12897,7 +12917,8 @@ function bombAnswer(ans){
     _bombState.streak++;
     if(icon){icon.classList.remove('bomb-shake');icon.classList.add('bomb-defused');icon.textContent='\u2705';}
     document.getElementById('bombStreak').textContent='\uD83D\uDD25 '+_bombState.streak;
-    document.getElementById('bombFeedback').innerHTML='<div class="bomb-feedback bomb-fb-correct">\u2705 Defused! +2s bonus \u2014 '+q.tip+'</div>';
+    _bombState.nextTimer=12;
+    document.getElementById('bombFeedback').innerHTML='<div class="bomb-feedback bomb-fb-correct">\u2705 Defused! +2s on your next question \u2014 '+q.tip+'</div>';
     setTimeout(function(){bombServe();},1500);
   } else {
     _bombState.alive=false;
@@ -13182,12 +13203,6 @@ function bnavSet(el){document.querySelectorAll('.bottom-nav-btn').forEach(functi
 (function(){
   function initCard(){
     var cardBtn=document.getElementById('deskCardBtn');
-    if(cardBtn){cardBtn.addEventListener('click',function(e){
-      e.stopPropagation();
-      var ov=document.getElementById('acardOverlay');
-      if(ov)ov.classList.add('acard-show');
-    });}
-    
     if(cardBtn){cardBtn.addEventListener('click',function(e){
       e.stopPropagation();
       var ov=document.getElementById('acardOverlay');
